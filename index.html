@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المصحح ملهم — التصحيح الآلي والرصد في نور</title>
+<meta name="description" content="برنامج «المصحح ملهم» للتصحيح الآلي لأوراق الإجابة، وأداة «الرصد في نور» لمتصفح كروم.">
+<link rel="icon" href="logo.png">
+<style>
+  :root { --teal: #0f766e; --teal2: #14b8a6; --ink: #0f172a; --mute: #64748b; --line: #e2e8f0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 17px/1.8 "Segoe UI", Tahoma, Arial, sans-serif; color: var(--ink); background: #f8fafc; }
+  a { color: var(--teal); }
+
+  /* الشريط العلوي */
+  nav { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .in { max-width: 1180px; margin: auto; padding: 10px 24px; display: flex; align-items: center; gap: 12px; }
+  nav img { width: 38px; height: 38px; border-radius: 10px; }
+  nav b { font-size: 19px; color: var(--teal); margin-inline-end: auto; }
+  nav a { text-decoration: none; color: var(--ink); font-size: 15px; padding: 6px 12px; border-radius: 10px; }
+  nav a:hover { background: #f0fdfa; color: var(--teal); }
+
+  /* الواجهة */
+  .hero { background: radial-gradient(1200px 500px at 50% -10%, #5eead4 0%, transparent 60%), linear-gradient(160deg, #0f766e, #0d9488 55%, #14b8a6);
+          color: #fff; text-align: center; padding: 56px 20px 200px; }
+  .hero h1 { margin: 0; font-size: 50px; line-height: 1.3; }
+  .hero p { margin: 10px auto 0; max-width: 700px; font-size: 21px; opacity: .95; }
+
+  /* البطاقتان: البرنامج يمينًا والأداة يسارًا */
+  .cards { max-width: 1180px; margin: -100px auto 0; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .card { background: #fff; border-radius: 26px; padding: 0 36px 34px; box-shadow: 0 18px 50px rgba(15, 23, 42, .12); display: flex; flex-direction: column; text-align: center; }
+  .icon { position: relative; width: 168px; height: 168px; margin: -20px auto 0; transform: translateY(-40px); margin-bottom: -22px; }
+  .icon img { width: 100%; height: 100%; border-radius: 38px; box-shadow: 0 16px 36px rgba(15, 118, 110, .35); }
+  .badge { position: absolute; bottom: -8px; left: -8px; width: 62px; height: 62px; border-radius: 50%; background: #fff; display: grid; place-items: center;
+           box-shadow: 0 6px 16px rgba(15, 23, 42, .22); }
+  .card h2 { margin: 0; font-size: 30px; color: var(--teal); }
+  .tag { color: var(--mute); font-size: 16px; margin: 2px 0 18px; }
+  .feat { list-style: none; padding: 0; margin: 0 0 24px; text-align: right; flex: 1; }
+  .feat li { padding: 9px 40px 9px 0; position: relative; border-bottom: 1px dashed var(--line); font-size: 16px; }
+  .feat li:last-child { border-bottom: 0; }
+  .feat li::before { content: "✓"; position: absolute; right: 4px; top: 9px; width: 24px; height: 24px; border-radius: 50%; background: #ccfbf1; color: var(--teal);
+                     font-weight: bold; font-size: 14px; line-height: 24px; text-align: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 30px; border-radius: 18px; border: 0; text-decoration: none;
+         font: bold 20px "Segoe UI", Tahoma, sans-serif; color: #fff; background: linear-gradient(135deg, #0f766e, #14b8a6); cursor: pointer;
+         box-shadow: 0 10px 24px rgba(15, 118, 110, .35); transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15, 118, 110, .45); }
+  .btn.soon { background: #e2e8f0; color: #475569; box-shadow: none; cursor: default; }
+  .btn.soon:hover { transform: none; }
+  .meta { margin-top: 12px; font-size: 14px; color: var(--mute); }
+  .meta a { font-weight: bold; }
+
+  /* الخطوات والخصوصية */
+  section.block { max-width: 1180px; margin: 60px auto 0; padding: 0 24px; }
+  .block h3 { font-size: 30px; text-align: center; margin: 0 0 6px; }
+  .block .sub { text-align: center; color: var(--mute); margin: 0 0 26px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px; text-align: center; }
+  .step i { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--teal); color: #fff; font: bold 20px "Segoe UI"; font-style: normal; }
+  .step b { display: block; margin: 10px 0 4px; font-size: 18px; }
+  .step span { color: var(--mute); font-size: 15px; }
+
+  #privacy { scroll-margin-top: 80px; background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 36px 44px; }
+  #privacy:target { box-shadow: 0 0 0 4px #99f6e4; }
+  .pv { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; }
+  .pv h4 { color: var(--teal); font-size: 19px; margin: 18px 0 4px; }
+  .pv ul { margin: 0; padding-inline-start: 20px; font-size: 16px; }
+  .note { border-radius: 14px; padding: 12px 18px; font-weight: bold; margin: 0 0 6px; }
+  .note.ok { background: #f0fdfa; border: 1px solid #99f6e4; color: #115e59; }
+  .note.warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-weight: normal; margin-top: 22px; }
+  .upd { color: var(--mute); font-size: 14px; margin: 14px 0 0; }
+
+  footer { margin-top: 70px; background: #0f172a; color: #cbd5e1; text-align: center; padding: 34px 20px; font-size: 15px; }
+  footer .brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: 19px; font-weight: bold; }
+  footer img { width: 34px; height: 34px; border-radius: 9px; }
+  footer p { margin: 8px 0 0; }
+  footer a { color: #5eead4; }
+
+  @media (max-width: 860px) {
+    .hero h1 { font-size: 36px; }
+    .cards, .steps, .pv { grid-template-columns: 1fr; }
+    .cards { gap: 70px; }
+    #privacy { padding: 26px 22px; }
+    nav a.hide { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <img src="logo.png" alt=""><b>المصحح ملهم</b>
+  <a class="hide" href="#program">البرنامج</a><a class="hide" href="#tool">أداة نور</a><a href="#privacy">سياسة الخصوصية</a>
+</div></nav>
+
+<header class="hero">
+  <h1>المصحح ملهم</h1>
+  <p>صحّح أوراق الإجابة آليًا على جهازك، ثم ارصد الدرجات في نور بنقرة واحدة.</p>
+</header>
+
+<div class="cards">
+  <!-- البرنامج (يمين) -->
+  <article class="card" id="program">
+    <div class="icon"><img src="logo.png" alt="أيقونة برنامج المصحح ملهم"></div>
+    <h2>برنامج المصحح ملهم</h2>
+    <div class="tag">برنامج ويندوز للتصحيح الآلي لأوراق الإجابة</div>
+    <ul class="feat">
+      <li>إنشاء الاختبارات ونماذج الإجابة وأوراق الطلاب بالباركود.</li>
+      <li>تصحيح آلي لأوراق الإجابة الممسوحة بالماسح الضوئي، مع مراجعة مباشرة لكل ورقة.</li>
+      <li>استيراد الطلاب من كشف نور، وتنظيم الصفوف والفصول واللجان.</li>
+      <li>تقارير وإحصائيات لكل اختبار وفصل وطالب.</li>
+      <li>زر «رصد» ينسخ الدرجات لتعبئتها في نور بأداة «الرصد في نور».</li>
+      <li>بياناتك محفوظة على جهازك، مع نسخ احتياطي وتحديثات تلقائية.</li>
+    </ul>
+    <div>
+      <a class="btn" id="dl" href="https://github.com/maxwarning7-dev/molhem-grader-releases/releases/latest">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
+        تحميل البرنامج</a>
+      <div class="meta"><span id="ver">لويندوز 10 و11</span> · يعمل برخصة تفعيل، للتواصل: <a href="https://t.me/MolhemGraderBot" target="_blank" rel="noopener">تيليجرام</a></div>
+    </div>
+  </article>
+
+  <!-- الأداة (يسار) -->
+  <article class="card" id="tool">
+    <div class="icon"><img src="logo.png" alt="أيقونة أداة الرصد في نور">
+      <span class="badge" title="إضافة لمتصفح كروم">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="#0f766e"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
+      </span></div>
+    <h2>أداة الرصد في نور</h2>
+    <div class="tag">إضافة مجانية لمتصفح كروم تعمل داخل نظام نور</div>
+    <ul class="feat">
+      <li>لصق درجات «المصحح ملهم» وتعبئة عمود الدرجات بنقرة، بمطابقة رقم هوية الطالب.</li>
+      <li>ألوان واضحة للمراجعة: أخضر رُصد، وبرتقالي بلا درجة، وأحمر يحتاج تدخّلك.</li>
+      <li>تصدير درجات الفصل ملف Excel أو كشف PDF بترويسة المدرسة.</li>
+      <li>صفحة إحصائيات ورسوم بيانية: المتوسط ونسبة النجاح وتوزيع التقديرات والحضور.</li>
+      <li>زر «تصدير ملف كشف الطلاب» من صفحة التقارير لاستيراده في البرنامج.</li>
+      <li>لا ترسل أي بيانات؛ كل شيء يبقى على جهازك.</li>
+    </ul>
+    <div>
+      <span class="btn soon" id="store">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        قريبًا في متجر كروم</span>
+      <div class="meta">لمتصفح Google Chrome · <a href="#privacy">سياسة الخصوصية</a></div>
+    </div>
+  </article>
+</div>
+
+<section class="block">
+  <h3>كيف يعملان معًا</h3>
+  <p class="sub">من ورقة الإجابة إلى درجة محفوظة في نور</p>
+  <div class="steps">
+    <div class="step"><i>1</i><b>صحّح في البرنامج</b><span>امسح أوراق الطلاب ضوئيًا، ويصحّحها البرنامج وتراجعها.</span></div>
+    <div class="step"><i>2</i><b>اضغط «رصد»</b><span>ينسخ البرنامج درجات الاختبار جاهزة للصق.</span></div>
+    <div class="step"><i>3</i><b>الصق في نور</b><span>تعبّئ الأداة العمود، فتراجع الدرجات ثم تضغط «حفظ» بنفسك.</span></div>
+  </div>
+</section>
+
+<section class="block">
+  <div id="privacy">
+    <h3>سياسة الخصوصية — أداة الرصد في نور</h3>
+    <p class="sub">إضافة «المصحح ملهم — الرصد في نور» لمتصفح كروم</p>
+    <p class="note ok">الإضافة لا ترسل أي بيانات إلى أي جهة، ولا تتصل بأي خادم خاص بها. كل ما تحفظه يبقى على جهازك داخل متصفح كروم فقط.</p>
+    <div class="pv">
+      <div>
+        <h4>أين تعمل</h4>
+        <ul><li>داخل صفحات نظام نور فقط (noor.moe.gov.sa)، ولا تقرأ أي موقع آخر تزوره.</li></ul>
+        <h4>ما البيانات التي تتعامل معها</h4>
+        <ul>
+          <li><b>الدرجات التي تلصقها</b> من برنامج «المصحح ملهم» (اسم الاختبار، وأسماء الطلاب، وأرقام هوياتهم، ودرجاتهم وحالة حضورهم): لتعبئتها بمطابقة رقم الهوية، ولتعبئة صفحات الفصل التالية.</li>
+          <li><b>الدرجات التي يعرضها نور</b> في صفحة إدخال الدرجات: لتصديرها Excel أو PDF أو إحصائيات عند طلبك.</li>
+          <li><b>اسم المدرسة والإدارة التعليمية</b> كما يظهران أعلى صفحة نور: لترويسة الملفات المصدَّرة.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>أين تُحفظ</h4>
+        <ul>
+          <li>على جهازك فقط، في مساحة التخزين المحلية للإضافة داخل كروم (chrome.storage.local).</li>
+          <li>الملفات المصدَّرة تُنزَّل إلى جهازك مباشرة ولا تُرفع إلى أي مكان.</li>
+          <li>زر «تصدير ملف كشف الطلاب» يطلب الملف من نظام نور نفسه بحسابك المسجَّل فيه، كما لو صدّرته من التقرير بيدك.</li>
+          <li>تُحذف كل البيانات المحفوظة عند إزالة الإضافة من كروم.</li>
+        </ul>
+        <h4>ما لا تفعله</h4>
+        <ul>
+          <li>لا تبيع البيانات ولا تشاركها ولا تنقلها لأي طرف ثالث.</li>
+          <li>لا تستعمل أدوات تتبّع أو إحصاءات استخدام أو إعلانات.</li>
+          <li>لا تحفظ كلمة المرور ولا بيانات الدخول إلى نور، ولا تضغط «حفظ» نيابةً عنك.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note warn"><b>تنبيه المسؤولية:</b> الإضافة تساعد في تعبئة الدرجات فقط. على المعلم مراجعة كل الدرجات في صفحة نور قبل الضغط على «حفظ»، ولا تتحمل الإضافة أي مسؤولية عن درجة خاطئة أو ناقصة.
+      والإضافة أداة مستقلة، وليست تابعة لوزارة التعليم ولا لنظام نور.</p>
+    <p class="upd">إن تغيّرت طريقة تعامل الإضافة مع البيانات تُحدَّث هذه السياسة. آخر تحديث: 3 ديسمبر 2026.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="brand"><img src="logo.png" alt="">المصحح ملهم</div>
+  <p>© 2026 المصحح ملهم. جميع الحقوق محفوظة.</p>
+  <p>للتواصل والدعم: <a href="https://t.me/MolhemGraderBot" target="_blank" rel="noopener">@MolhemGraderBot</a> على تيليجرام</p>
+</footer>
+
+<script>
+  // زر «تحميل البرنامج»: رابط ملف التنصيب من آخر إصدار (اسم الملف فيه رقم الإصدار)
+  fetch('https://api.github.com/repos/maxwarning7-dev/molhem-grader-releases/releases/latest')
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      const exe = rel && (rel.assets || []).find(a => /\.exe$/i.test(a.name));
+      if (!exe) return;
+      document.getElementById('dl').href = exe.browser_download_url;
+      document.getElementById('ver').textContent = `الإصدار ${rel.tag_name.replace(/^v/, '')} · ${(exe.size / 1048576).toFixed(0)} ميجابايت · لويندوز 10 و11`;
+    }).catch(() => {});
+</script>
+</body>
+</html>
