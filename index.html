@@ -29,8 +29,8 @@
   .hero h1 { margin: 0; font-size: 50px; line-height: 1.3; }
   .hero p { margin: 10px auto 0; max-width: 700px; font-size: 21px; opacity: .95; }
 
-  /* البطاقتان: البرنامج يمينًا والأداة يسارًا */
-  .cards { max-width: 1180px; margin: -100px auto 0; padding: 0 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  /* البطاقات: تتوزع تلقائيًا (برنامج جديد = نسخ بطاقة <article class="card"> واحدة داخل .cards) */
+  .cards { max-width: 1180px; margin: -100px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; }
   .card { background: #fff; border-radius: 26px; padding: 0 36px 34px; box-shadow: 0 18px 50px rgba(15, 23, 42, .12); display: flex; flex-direction: column; text-align: center; }
   .icon { position: relative; width: 168px; height: 168px; margin: -20px auto 0; transform: translateY(-40px); margin-bottom: -22px; }
   .icon img { width: 100%; height: 100%; border-radius: 38px; box-shadow: 0 16px 36px rgba(15, 118, 110, .35); }
@@ -90,13 +90,13 @@
 <body>
 
 <nav><div class="in">
-  <img src="logo.png" alt=""><b>المصحح ملهم <small>· ملهم للبرمجيات التعليمية</small></b>
-  <a class="hide" href="#program">البرنامج</a><a class="hide" href="#tool">أداة نور</a><a href="#privacy">سياسة الخصوصية</a>
+  <img src="logo.png" alt=""><b>ملهم للبرمجيات التعليمية</b>
+  <a class="hide" href="#program">المصحح ملهم</a><a class="hide" href="#tool">أداة نور</a><a class="hide" href="#counselor">أداة الموجّه</a><a href="#privacy">سياسة الخصوصية</a>
 </div></nav>
 
 <header class="hero">
-  <h1>المصحح ملهم</h1>
-  <p>صحّح أوراق الإجابة آليًا على جهازك، ثم ارصد الدرجات في نور بنقرة واحدة.</p>
+  <h1>ملهم للبرمجيات التعليمية</h1>
+  <p>برامج وأدوات تخدم المعلم: صحّح أوراق الإجابة آليًا على جهازك، ثم ارصد الدرجات في نور بنقرة واحدة.</p>
 </header>
 
 <div class="cards">
@@ -142,6 +142,21 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         قريبًا في متجر كروم</span>
       <div class="meta">لمتصفح Google Chrome · <a href="#privacy">سياسة الخصوصية</a></div>
+    </div>
+  </article>
+
+  <!-- أداة الموجّه (قريبًا) -->
+  <article class="card" id="counselor">
+    <div class="icon"><img src="logo.png" alt="أيقونة أداة الموجّه ملهم"></div>
+    <h2>أداة الموجّه ملهم</h2>
+    <div class="tag">أداة للموجّه الطلابي</div>
+    <ul class="feat">
+      <li>قريبًا</li>
+    </ul>
+    <div>
+      <span class="btn soon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        قريبًا</span>
     </div>
   </article>
 </div>
