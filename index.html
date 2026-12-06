@@ -114,9 +114,9 @@
       <li>بياناتك محفوظة على جهازك، مع نسخ احتياطي وتحديثات تلقائية.</li>
     </ul>
     <div>
-      <a class="btn" id="dl" href="https://github.com/maxwarning7-dev/molhem-grader-releases/releases/latest">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
-        تحميل البرنامج</a>
+      <span class="btn soon" id="dl">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        قريبًا</span>
       <div class="meta"><span id="ver">لويندوز 10 و11</span> · يعمل برخصة تفعيل، للتواصل: <a href="https://t.me/MolhemGraderBot" target="_blank" rel="noopener">تيليجرام</a></div>
     </div>
   </article>
@@ -138,9 +138,9 @@
       <li>لا ترسل أي بيانات؛ كل شيء يبقى على جهازك.</li>
     </ul>
     <div>
-      <a class="btn" id="store" href="https://chromewebstore.google.com/detail/idhackkpfaoofpgdjdmcamblmhkkdfjd" target="_blank" rel="noopener">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>
-        تحميل الأداة من متجر كروم</a>
+      <span class="btn soon" id="store">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        قريبًا</span>
       <div class="meta">لمتصفح Google Chrome · <a href="#privacy">سياسة الخصوصية</a></div>
     </div>
   </article>
@@ -215,16 +215,5 @@
   <p>للتواصل والدعم: <a href="https://t.me/MolhemGraderBot" target="_blank" rel="noopener">@MolhemGraderBot</a> على تيليجرام</p>
 </footer>
 
-<script>
-  // زر «تحميل البرنامج»: رابط ملف التنصيب من آخر إصدار (اسم الملف فيه رقم الإصدار)
-  fetch('https://api.github.com/repos/maxwarning7-dev/molhem-grader-releases/releases/latest')
-    .then(r => r.ok ? r.json() : null)
-    .then(rel => {
-      const exe = rel && (rel.assets || []).find(a => /\.exe$/i.test(a.name));
-      if (!exe) return;
-      document.getElementById('dl').href = exe.browser_download_url;
-      document.getElementById('ver').textContent = `الإصدار ${rel.tag_name.replace(/^v/, '')} · ${(exe.size / 1048576).toFixed(0)} ميجابايت · لويندوز 10 و11`;
-    }).catch(() => {});
-</script>
 </body>
 </html>
