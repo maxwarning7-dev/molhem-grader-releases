@@ -49,6 +49,31 @@
   .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15, 118, 110, .45); }
   .btn.soon { background: #e2e8f0; color: #475569; box-shadow: none; cursor: default; }
   .btn.soon:hover { transform: none; }
+  .btn.view { background: #fff; color: var(--teal); border: 2px solid var(--teal); box-shadow: none; padding: 12px 30px; font-size: 18px; margin-bottom: 12px; display: flex; width: 100%; }
+  .btn.view:hover { background: #f0fdfa; box-shadow: none; }
+  .btn.view[aria-expanded="true"] { background: var(--teal); color: #fff; }
+
+  /* تفاصيل كل برنامج/أداة (تظهر عند الضغط على «عرض») */
+  .details { max-width: 1180px; margin: 40px auto 0; padding: 0 24px; }
+  .detail { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 34px 40px; margin-bottom: 26px; scroll-margin-top: 80px; }
+  .detail[hidden] { display: none; }
+  .detail h3 { font-size: 28px; color: var(--teal); text-align: center; margin: 0 0 6px; }
+  .detail .sub { text-align: center; color: var(--mute); margin: 0 0 24px; }
+  .detail h4 { font-size: 21px; margin: 30px 0 14px; text-align: center; }
+  .gallery { position: relative; max-width: 1000px; margin: 0 auto; }
+  .gallery figure { display: none; margin: 0; background: #f8fafc; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .gallery figure.on { display: block; }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { padding: 12px 14px 14px; font-size: 17px; text-align: center; color: var(--ink); }
+  .gallery .arrow { position: absolute; top: calc(50% - 30px); width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(15, 23, 42, .62); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+  .gallery .arrow:hover { background: var(--teal); }
+  .gallery .arrow.prev { right: 12px; }
+  .gallery .arrow.next { left: 12px; }
+  .gallery .count { text-align: center; color: var(--mute); font-size: 14px; margin-top: 8px; }
+  .detail .feat { flex: none; max-width: 900px; margin: 0 auto 6px; }
+  .disc { max-width: 900px; margin: 0 auto; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 14px; padding: 14px 18px; font-size: 15px; }
+  .pending { text-align: center; color: var(--mute); background: #f1f5f9; border-radius: 14px; padding: 18px; }
+  @media (max-width: 640px) { .detail { padding: 24px 16px; } }
   .meta { margin-top: 12px; font-size: 14px; color: var(--mute); }
   .meta a { font-weight: bold; }
 
@@ -62,8 +87,6 @@
   .step b { display: block; margin: 10px 0 4px; font-size: 18px; }
   .step span { color: var(--mute); font-size: 15px; }
 
-  #privacy { scroll-margin-top: 80px; background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 36px 44px; }
-  #privacy:target { box-shadow: 0 0 0 4px #99f6e4; }
   .pv { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; }
   .pv h4 { color: var(--teal); font-size: 19px; margin: 18px 0 4px; }
   .pv ul { margin: 0; padding-inline-start: 20px; font-size: 16px; }
@@ -82,7 +105,6 @@
     .hero h1 { font-size: 36px; }
     .cards, .steps, .pv { grid-template-columns: 1fr; }
     .cards { gap: 70px; }
-    #privacy { padding: 26px 22px; }
     nav a.hide { display: none; }
   }
 </style>
@@ -113,6 +135,7 @@
       <li>بياناتك محفوظة على جهازك، مع نسخ احتياطي وتحديثات تلقائية.</li>
     </ul>
     <div>
+      <button type="button" class="btn view" data-view="d-program" aria-expanded="false">عرض</button>
       <span class="btn soon" id="dl">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         قريبًا</span>
@@ -137,6 +160,7 @@
       <li>لا ترسل أي بيانات؛ كل شيء يبقى على جهازك.</li>
     </ul>
     <div>
+      <button type="button" class="btn view" data-view="d-tool" aria-expanded="false">عرض</button>
       <span class="btn soon" id="store">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         قريبًا</span>
@@ -146,13 +170,19 @@
 
   <!-- أداة الموجّه (قريبًا) -->
   <article class="card" id="counselor">
-    <div class="icon"><img src="logo.png" alt="أيقونة أداة الموجّه ملهم"></div>
+    <div class="icon"><img src="almowajeh-icon.png" alt="أيقونة أداة الموجّه ملهم"></div>
     <h2>أداة الموجّه ملهم</h2>
-    <div class="tag">أداة للموجّه الطلابي</div>
+    <div class="tag">إضافة لمتصفح كروم للموجّه الطلابي داخل نظام نور</div>
     <ul class="feat">
-      <li>قريبًا</li>
+      <li>قراءة سجلات الموجّه من نور: البرامج، والجلسات، وزيارات أولياء الأمور، والمواقف الطارئة، وحالات الطلاب.</li>
+      <li>إنشاء البرامج والمؤشرات وأرشفتها، ورفع الشواهد، من داخل الأداة.</li>
+      <li>تسجيل الجلسات والزيارات والمواقف الطارئة، ومعالجة حالات الطلاب.</li>
+      <li>مراجعة كل ما سيُكتب في نور قبل حفظه؛ الموجّه هو من يعتمد.</li>
+      <li>تقارير وقوائم وشهادات شكر جاهزة، وتصدير PDF وExcel.</li>
+      <li>لا ترسل أي بيانات؛ كل شيء يبقى على جهازك.</li>
     </ul>
     <div>
+      <button type="button" class="btn view" data-view="d-counselor" aria-expanded="false">عرض</button>
       <span class="btn soon">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
         قريبًا</span>
@@ -161,21 +191,79 @@
   </article>
 </div>
 
-<section class="block">
-  <h3>كيف يعملان معًا</h3>
-  <p class="sub">من ورقة الإجابة إلى درجة محفوظة في نور</p>
+<section class="details">
+  <div class="detail" id="d-program" hidden>
+    <h3>برنامج المصحح ملهم</h3>
+    <p class="sub">برنامج ويندوز للتصحيح الآلي لأوراق الإجابة</p>
+    <p class="pending">صور البرنامج ستُضاف هنا قريبًا.</p>
+  </div>
+
+  <div class="detail" id="d-tool" hidden>
+    <h3>أداة الرصد في نور</h3>
+    <p class="sub">إضافة مجانية لمتصفح كروم تعمل داخل نظام نور</p>
+    <div class="gallery">
+      <figure><img src="images/noor-1.png" alt="رصد الدرجات في صفحة نور" loading="lazy"><figcaption>رصد الدرجات في صفحة نور</figcaption></figure>
+      <figure><img src="images/noor-2.png" alt="تصدير درجات الفصل Excel" loading="lazy"><figcaption>تصدير درجات الفصل Excel</figcaption></figure>
+      <figure><img src="images/noor-3.png" alt="كشف الدرجات PDF بترويسة المدرسة" loading="lazy"><figcaption>كشف الدرجات PDF بترويسة المدرسة</figcaption></figure>
+      <figure><img src="images/noor-4.png" alt="الإحصائيات والرسوم البيانية" loading="lazy"><figcaption>الإحصائيات والرسوم البيانية</figcaption></figure>
+      <figure><img src="images/noor-5.png" alt="تصدير كشف الطلاب" loading="lazy"><figcaption>تصدير كشف الطلاب</figcaption></figure>
+    </div>
+    <h4>كيف يعمل البرنامج والأداة معًا</h4>
   <div class="steps">
     <div class="step"><i>1</i><b>صحّح في البرنامج</b><span>امسح أوراق الطلاب ضوئيًا، ويصحّحها البرنامج وتراجعها.</span></div>
     <div class="step"><i>2</i><b>اضغط «رصد»</b><span>ينسخ البرنامج درجات الاختبار جاهزة للصق.</span></div>
     <div class="step"><i>3</i><b>الصق في نور</b><span>تعبّئ الأداة العمود، فتراجع الدرجات ثم تضغط «حفظ» بنفسك.</span></div>
   </div>
-</section>
+  </div>
 
+  <div class="detail" id="d-counselor" hidden>
+    <h3>أداة الموجّه ملهم</h3>
+    <p class="sub">إضافة لمتصفح كروم تعمل داخل نظام نور، وتوفّر على الموجّه الطلابي وقته وجهده</p>
+    <div class="gallery">
+      <figure><img src="images/almowajeh-1.png" alt="اللوحة الجانبية داخل نور" loading="lazy"><figcaption>اللوحة الجانبية داخل نور</figcaption></figure>
+      <figure><img src="images/almowajeh-2.png" alt="سجل برامج التوجيه الطلابي" loading="lazy"><figcaption>سجل برامج التوجيه الطلابي</figcaption></figure>
+      <figure><img src="images/almowajeh-3.png" alt="سجل جلسات الإرشاد" loading="lazy"><figcaption>سجل جلسات الإرشاد</figcaption></figure>
+      <figure><img src="images/almowajeh-4.png" alt="سجل زيارات أولياء الأمور" loading="lazy"><figcaption>سجل زيارات أولياء الأمور</figcaption></figure>
+      <figure><img src="images/almowajeh-5.png" alt="مركز الشهادات" loading="lazy"><figcaption>مركز الشهادات</figcaption></figure>
+    </div>
+      <h4>ماذا تقدّم الأداة؟</h4>
+    <ul class="feat">
+      <li><b>برامج التوجيه الطلابي:</b> سجل البرامج، وإضافة البرامج والمؤشرات، والأرشفة، ورفع الشواهد، وتقارير جاهزة لكل برنامج.</li>
+      <li><b>الجلسات الإرشادية:</b> سجل الجلسات الفردية والجماعية، وإضافة الجلسات وربط الطلاب بها، وتقارير الجلسات.</li>
+      <li><b>زيارات أولياء الأمور:</b> سجل الزيارات وإضافة زيارة جديدة، مع تصدير السجل.</li>
+      <li><b>المواقف الطارئة:</b> سجل المواقف اليومية الطارئة وإضافتها، وتقرير لكل موقف وطباعة السجل.</li>
+      <li><b>مؤشر حالات الطلاب:</b> سجل متابعة الحالات ومعالجة جميع الحالات دفعة واحدة، مع تقرير غياب الحالة.</li>
+      <li><b>قوائم الطلاب:</b> قوائم الطلاب والمتأخرين والغياب، وتصديرها PDF.</li>
+      <li><b>مركز الشهادات:</b> قوالب جاهزة لشهادات الشكر والتقدير، مع تعديل النصوص وتصدير PDF وPNG.</li>
+      <li><b>مكتبة نصوص ذكية وملاحظات خاصة</b> بالموجّه، وجولة تعريفية تشرح الاستخدام خطوة بخطوة.</li>
+    </ul>
+    <h4>الخصوصية والمسؤولية</h4>
+    <p class="disc">كل بيانات الموجّه والطلاب تُحفظ في جهازك فقط ولا تُرسل إلى أي خادم، والأداة تعمل على موقع نور فقط. الأداة مساعدة، وعلى الموجّه مراجعة كل ما يُكتب في نور قبل حفظه، وهي غير مسؤولة عن أي خطأ. وهي أداة مستقلة من ملهم للبرمجيات التعليمية، وليست تابعة لوزارة التعليم ولا لنظام نور.</p>
+  </div>
+</section>
 
 <footer>
   <div class="brand"><img src="logo.png" alt="">ملهم للبرمجيات التعليمية</div>
   <p>© 2026 ملهم للبرمجيات التعليمية. جميع الحقوق محفوظة.</p></footer>
 
-<script>if(location.hash==="#privacy")location.replace("privacy-noor.html");</script>
+<script>
+(function(){
+  var btns=document.querySelectorAll('[data-view]'),det=document.querySelectorAll('.detail');
+  function show(id,scroll){var t=document.getElementById(id);if(!t)return;var open=t.hidden;
+    det.forEach(function(d){d.hidden=true});btns.forEach(function(b){b.setAttribute('aria-expanded','false')});
+    if(open){t.hidden=false;btns.forEach(function(b){if(b.dataset.view===id)b.setAttribute('aria-expanded','true')});if(scroll)t.scrollIntoView({behavior:'smooth',block:'start'})}}
+  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view,true)})});
+  if(/^#d-/.test(location.hash))show(location.hash.slice(1),true);
+  document.querySelectorAll('.gallery').forEach(function(g){
+    var f=g.querySelectorAll('figure'),i=0,c=document.createElement('div');c.className='count';
+    function go(n){i=(n+f.length)%f.length;f.forEach(function(x,k){x.classList.toggle('on',k===i)});c.textContent=(i+1)+' / '+f.length}
+    ['prev','next'].forEach(function(d){var b=document.createElement('button');b.type='button';b.className='arrow '+d;
+      b.setAttribute('aria-label',d==='next'?'الصورة التالية':'الصورة السابقة');b.textContent=d==='next'?'‹':'›';
+      b.addEventListener('click',function(){go(i+(d==='next'?1:-1))});g.appendChild(b)});
+    g.appendChild(c);g.tabIndex=0;
+    g.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(i+1);else if(e.key==='ArrowRight')go(i-1)});
+    go(0)});
+})();
+if(location.hash==="#privacy")location.replace("privacy-noor.html");</script>
 </body>
 </html>
