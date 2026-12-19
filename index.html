@@ -74,6 +74,15 @@
   .disc { max-width: 900px; margin: 0 auto; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 14px; padding: 14px 18px; font-size: 15px; }
   .pending { text-align: center; color: var(--mute); background: #f1f5f9; border-radius: 14px; padding: 18px; }
   @media (max-width: 640px) { .detail { padding: 24px 16px; } }
+  /* ما الجديد (أداة الموجّه) */
+  .news { max-width: 900px; margin: 0 auto 26px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 20px; padding: 20px 26px; }
+  .news .nh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .news .nh b { font-size: 21px; color: var(--teal); }
+  .news .nh span { font-size: 14px; color: var(--mute); }
+  .news ul { margin: 0; padding-inline-start: 22px; font-size: 16px; }
+  .news li { margin: 5px 0; }
+  .news .all { display: inline-block; margin-top: 12px; font-weight: bold; text-decoration: none; color: var(--teal); border: 2px solid var(--teal); border-radius: 14px; padding: 8px 20px; }
+  .news .all:hover { background: var(--teal); color: #fff; }
   .meta { margin-top: 12px; font-size: 14px; color: var(--mute); }
   .meta a { font-weight: bold; }
 
@@ -186,7 +195,7 @@
       <a class="btn" href="https://chromewebstore.google.com/detail/onhpmilkejibggkhaafcgflckodfican" target="_blank" rel="noopener">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
         إضافة إلى كروم</a>
-      <div class="meta">لمتصفح Google Chrome · <a href="privacy-almowajeh.html">سياسة الخصوصية</a></div>
+      <div class="meta">لمتصفح Google Chrome · <a href="releases-almowajeh.html">الإصدارات وما الجديد</a> · <a href="privacy-almowajeh.html">سياسة الخصوصية</a></div>
     </div>
   </article>
 </div>
@@ -234,6 +243,17 @@
   <div class="detail" id="d-counselor" hidden>
     <h3>أداة الموجّه ملهم</h3>
     <p class="sub">إضافة لمتصفح كروم تعمل داخل نظام نور، وتوفّر على الموجّه الطلابي وقته وجهده</p>
+    <div class="news">
+      <div class="nh"><b>ما الجديد في الإصدار 1.1.1</b><span>19 ديسمبر 2026</span></div>
+      <ul>
+        <li>«النماذج اليومية»: جلسات الإرشاد الفردي والجمعي، وتحويل الطالب وإحالته، والتعاقد السلوكي، والالتزام المدرسي، والرعاية الفردية، وكشوف التأخر والغياب والمشكلات السلوكية.</li>
+        <li>«سجلات اللجان»: لجنة التوجيه الطلابي، والانضباط المدرسي، والتحصيل الدراسي، والمجلس الطلابي، وفريق ذوي الإعاقة، بقراراتها وخططها ومحاضرها.</li>
+        <li>«الخطط والمتابعة»: متابعة خطة عمل الموجّه الطلابي أسبوعًا بأسبوع بأسابيع التقويم الدراسي.</li>
+        <li>«كشوفات الحصر» و«مجلس أولياء الأمور» و«ملف البرنامج المتكامل»، وكل ملف يبدأ بغلاف وصفحة محتويات.</li>
+        <li>نافذة واضحة لخطوات كل عملية في نور، وتصدير جميع التقارير في ملف واحد.</li>
+      </ul>
+      <a class="all" href="releases-almowajeh.html">سجل الإصدارات كاملًا ←</a>
+    </div>
     <div class="gallery">
       <figure><img src="images/almowajeh-1.png" alt="اللوحة الجانبية داخل نور" loading="lazy"><figcaption>اللوحة الجانبية داخل نور</figcaption></figure>
       <figure><img src="images/almowajeh-2.png" alt="سجل برامج التوجيه الطلابي" loading="lazy"><figcaption>سجل برامج التوجيه الطلابي</figcaption></figure>
@@ -249,6 +269,7 @@
       <li><b>المواقف الطارئة:</b> سجل المواقف اليومية الطارئة وإضافتها، وتقرير لكل موقف وطباعة السجل.</li>
       <li><b>مؤشر حالات الطلاب:</b> سجل متابعة الحالات ومعالجة جميع الحالات دفعة واحدة، مع تقرير غياب الحالة.</li>
       <li><b>قوائم الطلاب:</b> قوائم الطلاب والمتأخرين والغياب، وتصديرها PDF.</li>
+      <li><b>مكتبة الموجّه مُلهِم:</b> كشوف الموجّه وتقاريره ونماذجه في مكان واحد: النماذج اليومية، وسجلات اللجان، والخطط والمتابعة، وكشوفات الحصر، ومجلس أولياء الأمور، والحالات الفردية، والسلوك والمواظبة، والمقاييس، ورعاية الموهوبين، تتعبّى من بيانات نور وتُصدَّر PDF.</li>
       <li><b>مركز الشهادات:</b> قوالب جاهزة لشهادات الشكر والتقدير، مع تعديل النصوص وتصدير PDF وPNG.</li>
       <li><b>مكتبة نصوص ذكية وملاحظات خاصة</b> بالموجّه، وجولة تعريفية تشرح الاستخدام خطوة بخطوة.</li>
     </ul>
