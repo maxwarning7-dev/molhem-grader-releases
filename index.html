@@ -74,6 +74,14 @@
   .disc { max-width: 900px; margin: 0 auto; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; border-radius: 14px; padding: 14px 18px; font-size: 15px; }
   .pending { text-align: center; color: var(--mute); background: #f1f5f9; border-radius: 14px; padding: 18px; }
   @media (max-width: 640px) { .detail { padding: 24px 16px; } }
+  /* فيديو الشرح: يُحمَّل من يوتيوب عند الضغط فقط */
+  .video { position: relative; max-width: 900px; margin: 0 auto 26px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: #0f2f2e; box-shadow: 0 14px 36px rgba(15, 23, 42, .18); scroll-margin-top: 90px; }
+  .video button { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+  .video img, .video iframe { width: 100%; height: 100%; display: block; border: 0; object-fit: cover; }
+  .video .play { position: absolute; top: 28%; right: 4%; width: 96px; height: 96px; margin: -48px 0 0; border-radius: 50%; background: #fff; color: var(--teal); display: grid; place-items: center; box-shadow: 0 10px 28px rgba(0, 0, 0, .4); transition: transform .15s; }
+  .video button:hover .play { transform: scale(1.08); }
+  .video button:focus-visible { outline: 4px solid #ffb93b; outline-offset: -4px; }
+  @media (max-width: 640px) { .video .play { width: 60px; height: 60px; margin-top: -30px; right: 2.5%; } }
   /* ما الجديد (أداة الموجّه) */
   .news { max-width: 900px; margin: 0 auto 26px; background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 20px; padding: 20px 26px; }
   .news .nh { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
@@ -191,6 +199,7 @@
       <li>لا ترسل أي بيانات؛ كل شيء يبقى على جهازك.</li>
     </ul>
     <div>
+      <button type="button" class="btn view" data-watch="v-counselor"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>شاهد شرح الأداة</button>
       <button type="button" class="btn view" data-view="d-counselor" aria-expanded="false">عرض</button>
       <a class="btn" href="https://chromewebstore.google.com/detail/onhpmilkejibggkhaafcgflckodfican" target="_blank" rel="noopener">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>
@@ -243,6 +252,9 @@
   <div class="detail" id="d-counselor" hidden>
     <h3>أداة الموجّه ملهم</h3>
     <p class="sub">إضافة لمتصفح كروم تعمل داخل نظام نور، وتوفّر على الموجّه الطلابي وقته وجهده</p>
+    <div class="video" id="v-counselor" data-yt="lrznvoWZmNQ" data-title="شرح أداة الموجّه مُلهِم">
+      <button type="button" aria-label="تشغيل فيديو شرح أداة الموجّه مُلهِم"><img src="images/almowajeh-video.jpg" alt="" loading="lazy"><span class="play"><svg width="46%" height="46%" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span></button>
+    </div>
     <div class="news">
       <div class="nh"><b>ما الجديد في الإصدار 1.1.2</b><span>23 ديسمبر 2026</span></div>
       <ul>
@@ -285,9 +297,16 @@
 (function(){
   var btns=document.querySelectorAll('[data-view]'),det=document.querySelectorAll('.detail');
   function show(id,scroll){var t=document.getElementById(id);if(!t)return;var open=t.hidden;
-    det.forEach(function(d){d.hidden=true});btns.forEach(function(b){b.setAttribute('aria-expanded','false')});
+    det.forEach(function(d){d.hidden=true;d.querySelectorAll('.video').forEach(function(v){if(v._b)v.replaceChildren(v._b)})});btns.forEach(function(b){b.setAttribute('aria-expanded','false')});
     if(open){t.hidden=false;btns.forEach(function(b){if(b.dataset.view===id)b.setAttribute('aria-expanded','true')});if(scroll)t.scrollIntoView({behavior:'smooth',block:'start'})}}
   btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.view,true)})});
+  function play(v){if(v.querySelector('iframe'))return;var f=document.createElement('iframe');f.title=v.dataset.title;
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+    v._b=v.firstElementChild;f.src='https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0&hl=ar';v.replaceChildren(f)}
+  document.querySelectorAll('.video button').forEach(function(b){b.addEventListener('click',function(){play(b.parentNode)})});
+  document.querySelectorAll('[data-watch]').forEach(function(b){b.addEventListener('click',function(){
+    var v=document.getElementById(b.dataset.watch),d=v.closest('.detail');if(d.hidden)show(d.id,false);
+    v.scrollIntoView({behavior:'smooth',block:'start'});play(v)})});
   if(/^#d-/.test(location.hash))show(location.hash.slice(1),true);
   document.querySelectorAll('.gallery').forEach(function(g){
     var f=g.querySelectorAll('figure'),i=0,c=document.createElement('div');c.className='count';
