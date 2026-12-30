@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدعم والمساعدة | ملهم للبرمجيات التعليمية</title>
+<link rel="icon" href="logo.png">
+<style>
+  :root { --teal: #0f766e; --ink: #0f172a; --mute: #64748b; --line: #e2e8f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.8 "Segoe UI", Tahoma, Arial, sans-serif; color: var(--ink); background: #f8fafc; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); }
+  nav .in { max-width: 720px; margin: auto; padding: 10px 20px; display: flex; align-items: center; gap: 12px; }
+  nav img { width: 36px; height: 36px; border-radius: 10px; }
+  nav b { color: var(--teal); margin-inline-end: auto; }
+  nav a { color: var(--ink); text-decoration: none; padding: 6px 12px; border-radius: 10px; }
+  nav a:hover { background: #f0fdfa; color: var(--teal); }
+  main { max-width: 720px; margin: 28px auto; padding: 0 16px; }
+  .card { background: #fff; border-radius: 22px; padding: 26px 28px; box-shadow: 0 14px 40px rgba(15, 23, 42, .09); }
+  h1 { margin: 0; font-size: 26px; color: var(--teal); }
+  .sub { margin: 0 0 18px; color: var(--mute); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .field { margin-bottom: 15px; }
+  label, .label { display: block; font-weight: 700; margin-bottom: 4px; }
+  small { font-weight: 600; font-size: 13px; color: var(--mute); }
+  .must { color: #d9383a; }
+  select, textarea, input { display: block; width: 100%; padding: 10px 13px; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; }
+  input[type=file] { display: none; }
+  textarea { resize: vertical; min-height: 110px; }
+  select:focus, textarea:focus, input:focus { outline: 0; border-color: var(--teal); box-shadow: 0 0 0 3px #0f766e22; }
+  .count { font-size: 12px; color: var(--mute); direction: ltr; text-align: left; }
+  button { font: inherit; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  button:focus-visible { outline: 3px solid #14b8a6; outline-offset: 2px; }
+  .attach { width: 100%; padding: 13px; border: 1.5px dashed #7fb9b3; border-radius: 12px; background: #f3faf8; color: var(--teal); font-weight: 700; }
+  .attach small { display: block; }
+  .shots { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .shots:empty { display: none; }
+  .shots div { position: relative; width: 110px; height: 80px; }
+  .shots img { width: 100%; height: 100%; object-fit: cover; border: 1px solid #cbd5e1; border-radius: 10px; }
+  .shots button { position: absolute; top: -7px; left: -7px; width: 25px; height: 25px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: #d9383a; color: #fff; line-height: 1; font-size: 13px; }
+  .send { padding: 12px 44px; border: 0; border-radius: 13px; color: #fff; font-weight: 700; background: linear-gradient(135deg, #0f766e, #14b8a6); }
+  [role=alert] { color: #c42b2d; font-weight: 700; margin-bottom: 10px; }
+  [role=alert]:empty { display: none; }
+  .done { text-align: center; padding: 30px 0; }
+  .done b { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; background: #dcfce7; color: #15803d; font-size: 30px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } .card { padding: 20px 16px; } }
+</style>
+</head>
+<body>
+<nav><div class="in"><img src="logo.png" alt=""><b>ملهم للبرمجيات التعليمية</b><a href="index.html">الصفحة الرئيسية</a></div></nav>
+<main><div class="card">
+  <h1>🛟 طلب الدعم والمساعدة</h1>
+  <p class="sub">أرسل استفسارك أو مشكلتك مع صورة لها</p>
+  <form novalidate>
+    <div class="row">
+      <div class="field"><label for="product">البرنامج <small class="must">*</small></label>
+        <select id="product"><option value="" disabled selected>اختر البرنامج…</option><option>أداة الموجّه ملهم</option><option>أداة الرصد في نور</option><option>المصحح ملهم</option></select></div>
+      <div class="field"><label for="type">نوع المشكلة <small class="must">*</small></label>
+        <select id="type"><option value="" disabled selected>اختر نوع المشكلة…</option><option>لا يفتح أو لا يستجيب</option><option>تعذّر الحفظ</option><option>بيانات ناقصة أو غير صحيحة</option><option>مشكلة في التقارير أو الطباعة</option><option>مشكلة في التثبيت أو التحديث</option><option>اقتراح أو استفسار</option><option>أخرى</option></select></div>
+    </div>
+    <div class="field"><label for="message">وصف المشكلة <small id="messageHint">(اختياري)</small></label>
+      <textarea id="message" maxlength="1000" placeholder="اكتب ماذا حصل، وفي أي صفحة"></textarea><div class="count">0 / 1000</div></div>
+    <div class="field"><div class="label">صورة المشكلة <small class="must" id="imageHint">*</small></div>
+      <input type="file" accept="image/*" multiple>
+      <button type="button" class="attach">📎 إرفاق صورة<small>أو الصقها هنا بـ Ctrl + V — حتى ٣ صور</small></button><div class="shots"></div></div>
+    <div class="row">
+      <div class="field"><label for="name">الاسم <small class="must">*</small></label><input id="name" maxlength="120" autocomplete="name"></div>
+      <div class="field"><label for="school">المدرسة <small>(اختياري)</small></label><input id="school" maxlength="160"></div>
+    </div>
+    <div class="field"><label for="phone">رقم الجوال <small>(اختياري، للرد عليك في واتساب)</small></label><input id="phone" type="tel" maxlength="20" dir="ltr" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+    <div role="alert"></div>
+    <button class="send">إرسال</button>
+  </form>
+</div></main>
+<script>
+(() => {
+  const ENDPOINT = 'https://jrvagjzggwcecxckaviu.supabase.co/rest/v1/rpc/submit_tool_support', KEY = 'sb_publishable_1doJTll4eLuNtKOt8b-aGg_BaJdzb1b';
+  const IDEA = 'اقتراح أو استفسار', OTHER = 'أخرى', MAX = 3;
+  const ERRORS = { limit: 'وصلت عدة طلبات خلال وقت قصير. حاول مرة أخرى بعد ساعة.', images: 'تعذر إرسال الصور. احذفها وأرفقها ثم حاول مرة أخرى.', network: 'لم يُرسل الطلب. تأكد من الإنترنت ثم حاول مرة أخرى.' };
+  const $ = s => document.querySelector(s), form = $('form'), alertBox = $('[role=alert]'), send = $('.send'), file = $('input[type=file]'), attach = $('.attach'), images = [];
+  let busy = false;
+  const digits = v => v.replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[^\d+]/g, '');
+  function senderId() {
+    let id = null;
+    try { id = localStorage.getItem('mulhim-support-sender-id'); } catch {}
+    if (!/^[0-9a-f-]{36}$/.test(id || '')) { id = crypto.randomUUID(); try { localStorage.setItem('mulhim-support-sender-id', id); } catch {} }
+    return id;
+  }
+  async function toJpeg(picture) {
+    const bitmap = await createImageBitmap(picture);
+    for (const [side, quality] of [[1800, .85], [1600, .75], [1300, .7], [1000, .6], [800, .45]]) {
+      const scale = Math.min(1, side / Math.max(bitmap.width, bitmap.height)), canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const context = canvas.getContext('2d');
+      context.fillStyle = '#fff'; context.fillRect(0, 0, canvas.width, canvas.height); context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const url = canvas.toDataURL('image/jpeg', quality);
+      if (url.length <= 850000) return url;
+    }
+    throw Error('too large');
+  }
+  function renderShots() {
+    $('.shots').replaceChildren(...images.map((url, index) => {
+      const box = document.createElement('div'), img = document.createElement('img'), remove = document.createElement('button');
+      img.src = url; img.alt = 'الصورة ' + (index + 1);
+      remove.type = 'button'; remove.textContent = '✕'; remove.setAttribute('aria-label', 'حذف الصورة ' + (index + 1));
+      remove.onclick = () => { images.splice(index, 1); renderShots(); };
+      box.append(img, remove); return box;
+    }));
+    attach.disabled = images.length >= MAX;
+  }
+  async function add(files) {
+    const pictures = files.filter(f => f.type.startsWith('image/'));
+    if (busy || !files.length) return;
+    if (!pictures.length) { alertBox.textContent = 'اختر ملف صورة.'; return; }
+    alertBox.textContent = ''; busy = send.disabled = true;
+    try {
+      for (const picture of pictures) {
+        if (images.length >= MAX) { alertBox.textContent = 'يمكن إرفاق ٣ صور فقط.'; break; }
+        try { images.push(await toJpeg(picture)); } catch { alertBox.textContent = 'تعذر فتح الصورة. جرّب صورة أخرى.'; }
+      }
+    } finally { busy = send.disabled = false; renderShots(); }
+  }
+  attach.onclick = () => file.click();
+  file.onchange = () => { const files = [...file.files]; file.value = ''; add(files); };
+  addEventListener('paste', e => { const files = [...(e.clipboardData?.files || [])]; if (files.some(f => f.type.startsWith('image/'))) { e.preventDefault(); add(files); } });
+  addEventListener('dragover', e => e.preventDefault());
+  addEventListener('drop', e => { e.preventDefault(); add([...e.dataTransfer.files]); });
+  $('#message').oninput = e => { $('.count').textContent = e.target.value.length + ' / 1000'; };
+  $('#type').onchange = e => {
+    const text = [IDEA, OTHER].includes(e.target.value), idea = e.target.value === IDEA;
+    $('#messageHint').textContent = text ? '*' : '(اختياري)'; $('#messageHint').className = text ? 'must' : '';
+    $('#imageHint').textContent = idea ? '(اختياري)' : '*'; $('#imageHint').className = idea ? '' : 'must';
+  };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (busy) return;
+    const value = id => $('#' + id).value.trim(), type = value('type'), phone = digits(value('phone'));
+    const fail = (words, field) => { alertBox.textContent = words; if (field) $(field).focus(); };
+    if (!value('product')) return fail('اختر البرنامج.', '#product');
+    if (!type) return fail('اختر نوع المشكلة.', '#type');
+    if ([IDEA, OTHER].includes(type) && !value('message')) return fail('اكتب وصف المشكلة.', '#message');
+    if (type !== IDEA && !images.length) return fail('أرفق صورة للمشكلة.', '.attach');
+    if (!value('name')) return fail('اكتب اسمك.', '#name');
+    if (value('phone') && phone.replace(/\D/g, '').length < 9) return fail('رقم الجوال غير مكتمل.', '#phone');
+    alertBox.textContent = ''; busy = send.disabled = true; send.textContent = 'جارٍ الإرسال…';
+    let result = null;
+    try {
+      const response = await fetch(ENDPOINT, { method: 'POST', credentials: 'omit', headers: { apikey: KEY, 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(60000),
+        body: JSON.stringify({ p_sender_id: senderId(), p_issue_type: type, p_message: value('message'), p_images: images, p_sender_name: value('name'), p_school_name: value('school'), p_phone: phone, p_page: 'الموقع: ' + value('product'), p_tool_version: '' }) });
+      result = response.ok ? await response.json() : null;
+    } catch {}
+    busy = send.disabled = false; send.textContent = 'إرسال';
+    if (result?.ok !== true) return fail(ERRORS[result?.error] || ERRORS.network);
+    const done = document.createElement('div');
+    done.className = 'done';
+    done.innerHTML = '<b aria-hidden="true">✓</b><h1 role="status">وصل طلبك</h1><p class="sub"></p>';
+    done.querySelector('p').textContent = result.images < images.length ? 'وصل الوصف بدون الصور.' : phone ? 'سنرد عليك في واتساب.' : 'شكرًا لك.';
+    $('.card').replaceChildren(done);
+  };
+})();
+</script>
+</body>
+</html>
